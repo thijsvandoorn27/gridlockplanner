@@ -23,8 +23,9 @@
     };
   </script>
   <style>
+    html { font-size: 17.5px; }
     .slot-cel {
-      min-height: 72px;
+      min-height: 80px;
       transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
       user-select: none;
     }
@@ -165,7 +166,7 @@
 
       <!-- Schedule view -->
       <div class="overflow-x-auto p-4">
-        <div id="rooster-container" class="min-w-[620px]">
+        <div id="rooster-container" class="min-w-[700px]">
           <!-- Weekly schedule generated in JS -->
         </div>
       </div>
@@ -799,7 +800,7 @@
         const dHeader = document.createElement("div");
         const isToday = getISODate(curDate) === getISODate(new Date());
         dHeader.className = "px-1 pb-2 pt-1 text-left";
-        dHeader.innerHTML = `<div class="text-xs font-medium ${isToday ? "text-indigo-500" : "text-stone-800"}">${DAGNAMEN[d]}</div><div class="text-[11px] tabular-nums ${isToday ? "text-indigo-500" : "text-stone-400"}">${formatDatum(curDate)}</div>`;
+        dHeader.innerHTML = `<div class="text-xs font-medium ${isToday ? "text-indigo-500" : "text-stone-800"}">${DAGNAMEN[d]}</div><div class="text-xs tabular-nums ${isToday ? "text-indigo-500" : "text-stone-400"}">${formatDatum(curDate)}</div>`;
         grid.appendChild(dHeader);
       }
 
@@ -808,7 +809,7 @@
         const tLabel = document.createElement("div");
         tLabel.className = "flex flex-col items-start justify-center pr-2 text-left";
         tLabel.title = `Block ${b + 1}`;
-        tLabel.innerHTML = `<span class="text-xs font-medium tabular-nums text-stone-700">${blok.begin}</span><span class="text-[10px] tabular-nums text-stone-400">${blok.eind}</span>`;
+        tLabel.innerHTML = `<span class="text-xs font-medium tabular-nums text-stone-700">${blok.begin}</span><span class="text-[0.7rem] tabular-nums text-stone-400">${blok.eind}</span>`;
         grid.appendChild(tLabel);
 
         for (let d = 0; d < 5; d++) {
