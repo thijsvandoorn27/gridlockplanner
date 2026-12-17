@@ -29,8 +29,6 @@
       outline: 3px dashed #2563eb !important;
     }
   </style>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1999623549738123"
-     crossorigin="anonymous"></script>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
 
@@ -47,12 +45,12 @@
         <button id="btn-load-sample" class="bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-medium py-2 px-3 rounded-lg border border-amber-300 transition flex items-center gap-1.5" title="Load dog example">
           <span>🐶</span> Load sample
         </button>
-        <label for="json-file-input" class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium py-2 px-3 rounded-lg border border-slate-300 transition">
-          📂 Load config…
+        <label for="planner-file-input" title="Choose a GridLock JSON config or a timetable CSV" class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium py-2 px-3 rounded-lg border border-slate-300 transition">
+          📂 Load file…
         </label>
-        <input type="file" id="json-file-input" accept=".json" class="hidden">
+        <input type="file" id="planner-file-input" accept=".json,.csv,application/json,text/csv" class="hidden">
         <button id="btn-save-json" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium py-2 px-3 rounded-lg border border-slate-300 transition">
-          💾 Save…
+          💾 Save config JSON…
         </button>
         <a href="about.html" class="bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium py-2 px-3 rounded-lg border border-slate-300 transition">
           About me
@@ -145,19 +143,32 @@
         </div>
 
         <!-- Block length toggle -->
-        <div class="col-span-full sm:col-span-3 sm:col-start-1 sm:row-start-2 justify-self-center flex flex-wrap justify-center items-center gap-3 bg-slate-50 border border-slate-200 py-1.5 px-3 rounded-lg text-sm">
-          <div class="flex items-center gap-2 pr-3 border-r border-slate-200">
+        <div class="col-span-full sm:col-span-3 sm:col-start-1 sm:row-start-2 justify-self-center flex flex-col items-center gap-2 bg-slate-50 border border-slate-200 py-2 px-3 rounded-lg text-sm w-full max-w-lg">
+          <div class="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-3 w-full">
             <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Work hours:</span>
-            <button id="btn-hours-down" class="w-7 h-7 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 font-bold" aria-label="Decrease work hours">−</button>
-            <span id="work-hours-label" class="min-w-[4.5rem] text-center font-semibold text-slate-700">6 h / day</span>
-            <button id="btn-hours-up" class="w-7 h-7 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 font-bold" aria-label="Increase work hours">+</button>
+            <div class="grid grid-cols-3 w-full rounded-lg border border-slate-200 bg-white p-0.5" role="group" aria-label="Work hours">
+              <button id="btn-hours-6" type="button" class="w-full rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition" aria-pressed="false">6 h/day</button>
+              <button id="btn-hours-7" type="button" class="w-full rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition" aria-pressed="false">7 h/day</button>
+              <button id="btn-hours-8" type="button" class="w-full rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition" aria-pressed="false">8 h/day</button>
+            </div>
           </div>
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Block length:</span>
-          <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5" role="group" aria-label="Block length">
-            <button id="label-120m" type="button" class="rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition" aria-pressed="false">2 hours</button>
-            <button id="label-90m" type="button" class="rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition" aria-pressed="false">1.5 hours</button>
-            <button id="label-60m" type="button" class="rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition" aria-pressed="false">1 hour</button>
+          <div class="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-3 w-full">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Block length:</span>
+            <div class="grid grid-cols-3 w-full rounded-lg border border-slate-200 bg-white p-0.5" role="group" aria-label="Block length">
+              <button id="label-120m" type="button" class="w-full rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition" aria-pressed="false">2 hours</button>
+              <button id="label-90m" type="button" class="w-full rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition" aria-pressed="false">1.5 hours</button>
+              <button id="label-60m" type="button" class="w-full rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition" aria-pressed="false">1 hour</button>
+            </div>
           </div>
+          <div class="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-3 w-full">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Lunch:</span>
+            <div class="grid grid-cols-3 w-full rounded-lg border border-slate-200 bg-white p-0.5" role="group" aria-label="Lunch break length">
+              <button id="label-lunch-30m" type="button" class="w-full rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition" aria-pressed="false">30 min</button>
+              <button id="label-lunch-60m" type="button" class="w-full rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition" aria-pressed="false">60 min</button>
+              <button id="label-lunch-90m" type="button" class="w-full rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition" aria-pressed="false">90 min</button>
+            </div>
+          </div>
+          <span class="w-full text-center text-[11px] text-slate-500">15-minute breaks between blocks; work hours exclude breaks.</span>
         </div>
       </div>
 
@@ -216,34 +227,43 @@
 
     const WORKDAY_START_MINUTES = 9 * 60;
     const LUNCH_AFTER_UNITS = 6;
-    const LUNCH_BREAK_MINUTES = 90;
+    const DEFAULT_LUNCH_BREAK_MINUTES = 90;
+    const INTER_BLOCK_BREAK_MINUTES = 15;
 
     function getRooster(minuten = state.blokminuten, werkuren = state.werkuren) {
       const blokEenheden = minuten / 30;
       const totaalEenheden = werkuren * 2;
-      const naarKloktijd = (eenheid, isBegin) => {
-        const lunchOffset = eenheid > LUNCH_AFTER_UNITS || (isBegin && eenheid === LUNCH_AFTER_UNITS)
-          ? LUNCH_BREAK_MINUTES
-          : 0;
-        const totaalMinuten = WORKDAY_START_MINUTES + eenheid * 30 + lunchOffset;
-        return `${String(Math.floor(totaalMinuten / 60)).padStart(2, "0")}:${String(totaalMinuten % 60).padStart(2, "0")}`;
-      };
+      const ochtendEenheden = werkuren === 8 ? 8 : LUNCH_AFTER_UNITS;
+      const startMinuten = werkuren === 8 ? WORKDAY_START_MINUTES - 60 : WORKDAY_START_MINUTES;
+      const naarKloktijd = totalMinutes =>
+        `${String(Math.floor(totalMinutes / 60)).padStart(2, "0")}:${String(totalMinutes % 60).padStart(2, "0")}`;
       const blokken = [];
-      const dagDelen = [[0, Math.min(LUNCH_AFTER_UNITS, totaalEenheden)]];
-      if (totaalEenheden > LUNCH_AFTER_UNITS) {
-        dagDelen.push([LUNCH_AFTER_UNITS, totaalEenheden]);
+      const dagDelen = [[0, Math.min(ochtendEenheden, totaalEenheden)]];
+      if (totaalEenheden > ochtendEenheden) {
+        dagDelen.push([ochtendEenheden, totaalEenheden]);
       }
 
-      for (const [deelStart, deelEind] of dagDelen) {
+      let currentMinutes = startMinuten;
+      for (let deelIndex = 0; deelIndex < dagDelen.length; deelIndex++) {
+        const [deelStart, deelEind] = dagDelen[deelIndex];
+        if (deelIndex > 0) {
+          currentMinutes += state.lunchBreakMinutes;
+        }
         for (let startEenheid = deelStart; startEenheid < deelEind; startEenheid += blokEenheden) {
           const eindEenheid = Math.min(startEenheid + blokEenheden, deelEind);
+          const blockStartMinutes = currentMinutes;
+          const blockEndMinutes = blockStartMinutes + (eindEenheid - startEenheid) * 30;
           blokken.push({
-            begin: naarKloktijd(startEenheid, true),
-            eind: naarKloktijd(eindEenheid, false),
+            begin: naarKloktijd(blockStartMinutes),
+            eind: naarKloktijd(blockEndMinutes),
             startEenheid,
             eindEenheid,
+            startMinuten: blockStartMinutes,
+            eindMinuten: blockEndMinutes,
             minuten: (eindEenheid - startEenheid) * 30
           });
+          currentMinutes = blockEndMinutes +
+            (eindEenheid < totaalEenheden && eindEenheid !== ochtendEenheden ? INTER_BLOCK_BREAK_MINUTES : 0);
         }
       }
 
@@ -260,6 +280,13 @@
       return res;
     }
 
+    function getISODate(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
     function getVolgendeMaandag(d = new Date()) {
       const copy = new Date(d);
       const dag = copy.getDay();
@@ -272,9 +299,12 @@
     /* Application state: START COMPLETELY EMPTY ON REFRESH */
     const state = {
       blokminuten: 90,
+      lunchBreakMinutes: DEFAULT_LUNCH_BREAK_MINUTES,
       werkuren: 6,
       activiteiten: {},           // Empty on refresh
       eenheden: new Set(),        // Empty on refresh (no occupied blocks)
+      importedEvents: [],
+      importedOverrides: new Set(),
       planning: {},               // Empty schedule
       aangepast: false,
       geschiedenis: [],
@@ -304,15 +334,40 @@
       return quota;
     }
 
-    function getBezetteSlots(eenhedenSet, minuten) {
+    function getWerkEenheidInterval(date, unitIndex) {
+      const block = getRooster().blokken.find(item =>
+        unitIndex >= item.startEenheid && unitIndex < item.eindEenheid
+      );
+      if (!block) {
+        throw new Error(`No work block contains unit ${unitIndex}.`);
+      }
+      const startMinutes = block.startMinuten + (unitIndex - block.startEenheid) * 30;
+      const start = new Date(date);
+      start.setHours(Math.floor(startMinutes / 60), startMinutes % 60, 0, 0);
+      return { start: start.getTime(), end: start.getTime() + 30 * 60 * 1000 };
+    }
+
+    function isUnitBusy(eenhedenSet, importedEvents, importedOverrides, dayIndex, date, unitIndex) {
+      if (eenhedenSet.has(`${dayIndex}_${unitIndex}`)) return true;
+      const interval = getWerkEenheidInterval(date, unitIndex);
+      const dateUnit = `${getISODate(date)}_${interval.start}`;
+      if (importedOverrides.has(dateUnit)) return false;
+      return importedEvents.some(event => event.start < interval.end && event.end > interval.start);
+    }
+
+    function getBezetteSlots(eenhedenSet, minuten, importedEvents = [], importedOverrides = new Set(), weekStart = state.startDatum) {
       const rooster = getRooster(minuten);
       const bezet = new Set();
       const deels = new Set();
 
       for (let d = 0; d < 5; d++) {
+        const date = new Date(weekStart);
+        date.setDate(date.getDate() + d);
         for (let b = 0; b < rooster.aantal; b++) {
           const unitList = getEenhedenVoorBlok(b, minuten);
-          const present = unitList.filter(u => eenhedenSet.has(`${d}_${u}`));
+          const present = unitList.filter(u =>
+            isUnitBusy(eenhedenSet, importedEvents, importedOverrides, d, date, u)
+          );
           const key = `${d}_${b}`;
           if (present.length > 0) {
             bezet.add(key);
@@ -327,7 +382,7 @@
 
     function maakAutomatischePlanning() {
       const rooster = getRooster();
-      const { bezet } = getBezetteSlots(state.eenheden, state.blokminuten);
+      const { bezet } = getBezetteSlots(state.eenheden, state.blokminuten, state.importedEvents, state.importedOverrides);
       const vrij = [];
 
       for (let d = 0; d < 5; d++) {
@@ -401,7 +456,7 @@
 
     function herstelHandmatigePlanning() {
       const rooster = getRooster();
-      const { bezet } = getBezetteSlots(state.eenheden, state.blokminuten);
+      const { bezet } = getBezetteSlots(state.eenheden, state.blokminuten, state.importedEvents, state.importedOverrides);
       const geldigeSlots = new Set();
 
       for (const slotKey in state.planning) {
@@ -486,8 +541,11 @@
       state.geschiedenis.push({
         planning: { ...state.planning },
         eenheden: new Set(state.eenheden),
+        importedEvents: state.importedEvents.map(event => ({ ...event })),
+        importedOverrides: new Set(state.importedOverrides),
         aangepast: state.aangepast,
         blokminuten: state.blokminuten,
+        lunchBreakMinutes: state.lunchBreakMinutes,
         werkuren: state.werkuren
       });
       if (state.geschiedenis.length > 50) {
@@ -500,18 +558,23 @@
       const vorige = state.geschiedenis.pop();
       state.planning = { ...vorige.planning };
       state.eenheden = new Set(vorige.eenheden);
+      state.importedEvents = (vorige.importedEvents || []).map(event => ({ ...event }));
+      state.importedOverrides = new Set(vorige.importedOverrides || []);
       state.aangepast = vorige.aangepast;
       state.blokminuten = vorige.blokminuten;
+      state.lunchBreakMinutes = vorige.lunchBreakMinutes ?? DEFAULT_LUNCH_BREAK_MINUTES;
       state.werkuren = vorige.werkuren;
       renderAlle();
     }
 
     function resetPlanner() {
-      if (state.eenheden.size === 0 && Object.keys(state.planning).length === 0) {
+      if (state.eenheden.size === 0 && state.importedEvents.length === 0 && Object.keys(state.planning).length === 0) {
         return;
       }
       slaGeschiedenisOp();
       state.eenheden.clear();
+      state.importedEvents = [];
+      state.importedOverrides.clear();
       state.planning = {};
       state.aangepast = false;
 
@@ -525,6 +588,12 @@
       const melding = document.getElementById("app-message");
       melding.textContent = bericht;
       melding.className = "text-xs sm:text-sm px-3 py-2 rounded-lg border border-red-200 bg-red-50 text-red-700";
+    }
+
+    function toonInfo(bericht) {
+      const melding = document.getElementById("app-message");
+      melding.textContent = bericht;
+      melding.className = "text-xs sm:text-sm px-3 py-2 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800";
     }
 
     function getKleurVoorActiviteit(naam) {
@@ -554,12 +623,25 @@
       document.getElementById("week-label").textContent = 
         `Week of ${formatDatumCompleet(state.startDatum)} to ${formatDatumCompleet(eindDatum)}`;
 
-      document.getElementById("work-hours-label").textContent = `${state.werkuren} h / day`;
-      document.getElementById("btn-hours-down").disabled = state.werkuren <= 6;
-      document.getElementById("btn-hours-up").disabled = state.werkuren >= 8;
+      for (const hours of [6, 7, 8]) {
+        const button = document.getElementById(`btn-hours-${hours}`);
+        const selected = state.werkuren === hours;
+        button.setAttribute("aria-pressed", String(selected));
+        button.className = selected
+          ? "w-full rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white shadow-sm transition"
+          : "w-full rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition";
+      }
       for (const [id, minutes] of [["label-120m", 120], ["label-90m", 90], ["label-60m", 60]]) {
         const button = document.getElementById(id);
         const selected = state.blokminuten === minutes;
+        button.setAttribute("aria-pressed", String(selected));
+        button.className = selected
+          ? "rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white shadow-sm transition"
+          : "rounded-md px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 transition";
+      }
+      for (const minutes of [30, 60, 90]) {
+        const button = document.getElementById(`label-lunch-${minutes}m`);
+        const selected = state.lunchBreakMinutes === minutes;
         button.setAttribute("aria-pressed", String(selected));
         button.className = selected
           ? "rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white shadow-sm transition"
@@ -575,9 +657,9 @@
       }
       if (state.activiteiten[trimmed] && trimmed !== oudeNaam) return false;
 
-      const prio = state.activiteiten[oudeNaam];
+      const quadrant = state.activiteiten[oudeNaam];
       delete state.activiteiten[oudeNaam];
-      state.activiteiten[trimmed] = prio;
+      state.activiteiten[trimmed] = quadrant;
 
       Object.keys(state.planning).forEach(slotKey => {
         if (state.planning[slotKey] === oudeNaam) {
@@ -732,7 +814,7 @@
       container.innerHTML = "";
 
       const rooster = getRooster();
-      const { bezet, deels } = getBezetteSlots(state.eenheden, state.blokminuten);
+      const { bezet, deels } = getBezetteSlots(state.eenheden, state.blokminuten, state.importedEvents, state.importedOverrides);
 
       const grid = document.createElement("div");
       grid.className = "grid grid-cols-6 gap-2 text-center text-xs";
@@ -884,12 +966,24 @@
     function toggleBezetting(dag, blok) {
       slaGeschiedenisOp();
       const units = getEenhedenVoorBlok(blok, state.blokminuten);
-      const allPresent = units.every(u => state.eenheden.has(`${dag}_${u}`));
+      const date = new Date(state.startDatum);
+      date.setDate(date.getDate() + dag);
+      const anyPresent = units.some(u =>
+        isUnitBusy(state.eenheden, state.importedEvents, state.importedOverrides, dag, date, u)
+      );
 
-      if (allPresent) {
-        units.forEach(u => state.eenheden.delete(`${dag}_${u}`));
+      if (anyPresent) {
+        units.forEach(u => {
+          state.eenheden.delete(`${dag}_${u}`);
+          const interval = getWerkEenheidInterval(date, u);
+          state.importedOverrides.add(`${getISODate(date)}_${interval.start}`);
+        });
       } else {
-        units.forEach(u => state.eenheden.add(`${dag}_${u}`));
+        units.forEach(u => {
+          const interval = getWerkEenheidInterval(date, u);
+          state.importedOverrides.delete(`${getISODate(date)}_${interval.start}`);
+          state.eenheden.add(`${dag}_${u}`);
+        });
       }
 
       if (state.aangepast) {
@@ -902,15 +996,14 @@
 
     function updateSamenvatting() {
       const rooster = getRooster();
-      const { bezet } = getBezetteSlots(state.eenheden, state.blokminuten);
+      const { bezet } = getBezetteSlots(state.eenheden, state.blokminuten, state.importedEvents, state.importedOverrides);
       const totaalSlots = 5 * rooster.aantal;
       const aantalVrij = totaalSlots - bezet.size;
       const samenvattingEl = document.getElementById("samenvatting-tekst");
 
-      const tel = {};
-      Object.values(state.planning).forEach(n => { tel[n] = (tel[n] || 0) + 1; });
-
       if (Object.keys(state.planning).length > 0) {
+        const tel = {};
+        Object.values(state.planning).forEach(n => { tel[n] = (tel[n] || 0) + 1; });
         const gesorteerd = Object.keys(state.activiteiten).sort((a, b) => (tel[b] || 0) - (tel[a] || 0));
         const verdelingTekst = gesorteerd.map(n => `<span class="font-semibold text-slate-800">${n}:</span> ${tel[n] || 0}`).join(" &nbsp;·&nbsp; ");
         const aangepastTekst = state.aangepast ? `<span class="ml-2 text-amber-700 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Manually adjusted</span>` : "";
@@ -943,6 +1036,119 @@
 
       function pad(num) { return String(num).padStart(2, '0'); }
       return `${dateCopy.getUTCFullYear()}${pad(dateCopy.getUTCMonth() + 1)}${pad(dateCopy.getUTCDate())}T${pad(dateCopy.getUTCHours())}${pad(dateCopy.getUTCMinutes())}${pad(dateCopy.getUTCSeconds())}Z`;
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+      const source = text.replace(/^\uFEFF/, "");
+
+      for (let i = 0; i < source.length; i++) {
+        const char = source[i];
+        if (inQuotes) {
+          if (char === '"' && source[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else if (char === '"') {
+            inQuotes = false;
+          } else {
+            field += char;
+          }
+        } else if (char === '"' && field.length === 0) {
+          inQuotes = true;
+        } else if (char === ",") {
+          row.push(field);
+          field = "";
+        } else if (char === "\n" || char === "\r") {
+          row.push(field);
+          if (row.some(value => value.trim() !== "")) rows.push(row);
+          row = [];
+          field = "";
+          if (char === "\r" && source[i + 1] === "\n") i++;
+        } else {
+          field += char;
+        }
+      }
+      if (inQuotes) throw new Error("The CSV contains an unclosed quoted field.");
+      row.push(field);
+      if (row.some(value => value.trim() !== "")) rows.push(row);
+      return rows;
+    }
+
+    function parseTimetableDateTime(dateText, timeText, rowNumber, fieldName) {
+      const dateMatch = dateText.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const timeMatch = timeText.trim().match(/^([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/);
+      if (!dateMatch || !timeMatch) {
+        throw new Error(`Row ${rowNumber}: ${fieldName} must use YYYY-MM-DD and HH:MM format.`);
+      }
+      const [, yearText, monthText, dayText] = dateMatch;
+      const date = new Date(Number(yearText), Number(monthText) - 1, Number(dayText));
+      if (date.getFullYear() !== Number(yearText) ||
+          date.getMonth() !== Number(monthText) - 1 ||
+          date.getDate() !== Number(dayText)) {
+        throw new Error(`Row ${rowNumber}: ${fieldName} contains an invalid date.`);
+      }
+      date.setHours(Number(timeMatch[1]), Number(timeMatch[2]), Number(timeMatch[3] || 0), 0);
+      return date.getTime();
+    }
+
+    async function importTimetableCSV(file) {
+      try {
+        const rows = parseCSV(await file.text());
+        if (rows.length < 2) throw new Error("The CSV has no timetable rows.");
+
+        const headers = rows[0].map(value => value.trim().toLowerCase());
+        const findColumn = (...names) => headers.findIndex(header => names.includes(header));
+        const columns = {
+          startDate: findColumn("startdatum", "start date"),
+          startTime: findColumn("starttijd", "start time"),
+          endDate: findColumn("einddatum", "end date"),
+          endTime: findColumn("eindtijd", "end time")
+        };
+        if (Object.values(columns).some(index => index === -1)) {
+          throw new Error("Required columns not found. The CSV must contain Startdatum, Starttijd, Einddatum, and Eindtijd.");
+        }
+
+        const importedEvents = [];
+        for (let index = 1; index < rows.length; index++) {
+          const row = rows[index];
+          const rowNumber = index + 1;
+          const getValue = column => (row[column] || "").trim();
+          const start = parseTimetableDateTime(getValue(columns.startDate), getValue(columns.startTime), rowNumber, "start");
+          const end = parseTimetableDateTime(getValue(columns.endDate), getValue(columns.endTime), rowNumber, "end");
+          if (end <= start) throw new Error(`Row ${rowNumber}: the end must be after the start.`);
+          importedEvents.push({ start, end });
+        }
+        if (importedEvents.length === 0) throw new Error("The CSV has no valid timetable events.");
+
+        slaGeschiedenisOp();
+        state.importedEvents = importedEvents;
+        state.importedOverrides.clear();
+        const currentWeekEnd = new Date(state.startDatum);
+        currentWeekEnd.setDate(currentWeekEnd.getDate() + 5);
+        const hasEventsThisWeek = importedEvents.some(event =>
+          event.start < currentWeekEnd.getTime() && event.end > state.startDatum.getTime()
+        );
+        if (!hasEventsThisWeek) {
+          const closestEvent = importedEvents.reduce((closest, event) =>
+            Math.abs(event.start - state.startDatum.getTime()) < Math.abs(closest.start - state.startDatum.getTime())
+              ? event
+              : closest
+          );
+          state.startDatum = new Date(closestEvent.start);
+          const daysSinceMonday = (state.startDatum.getDay() + 6) % 7;
+          state.startDatum.setDate(state.startDatum.getDate() - daysSinceMonday);
+          state.startDatum.setHours(0, 0, 0, 0);
+        }
+        if (state.aangepast) herstelHandmatigePlanning();
+        else maakAutomatischePlanning();
+        renderAlle();
+        toonInfo(`Imported ${importedEvents.length} timetable events. Matching times are marked occupied on their dates only.`);
+      } catch (error) {
+        toonFout(`Could not import timetable CSV: ${error.message}`);
+      }
     }
 
     function escapeICS(tekst) {
@@ -1069,9 +1275,12 @@
 
       const configData = {
         blokminuten: state.blokminuten,
+        lunchBreakMinutes: state.lunchBreakMinutes,
         werkuren: state.werkuren,
         activiteiten: state.activiteiten,
-        bezet: bezetConfig
+        bezet: bezetConfig,
+        importedEvents: state.importedEvents,
+        importedOverrides: [...state.importedOverrides]
       };
 
       const jsonStr = JSON.stringify(configData, null, 2);
@@ -1103,14 +1312,42 @@
           if ([6, 7, 8].includes(data.werkuren)) {
             state.werkuren = data.werkuren;
           }
+          state.lunchBreakMinutes = DEFAULT_LUNCH_BREAK_MINUTES;
+          if ([30, 60, 90].includes(data.lunchBreakMinutes)) {
+            state.lunchBreakMinutes = data.lunchBreakMinutes;
+          }
 
+          let convertedQuadrants = false;
           if (data.activiteiten && typeof data.activiteiten === "object") {
             state.activiteiten = {};
             for (const k in data.activiteiten) {
-              const val = parseInt(data.activiteiten[k]);
-              state.activiteiten[k] = isNaN(val) ? 2 : Math.min(4, Math.max(1, val));
+              const value = data.activiteiten[k];
+              if (Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= 4) {
+                state.activiteiten[k] = Number(value);
+              } else {
+                const quadrantPriorities = {
+                  "urgent-important": 4,
+                  "important-not-urgent": 3,
+                  "urgent-not-important": 2,
+                  "not-urgent-not-important": 1
+                };
+                state.activiteiten[k] = quadrantPriorities[value] || 2;
+                convertedQuadrants = true;
+              }
             }
           }
+
+          state.importedEvents = [];
+          if (Array.isArray(data.importedEvents)) {
+            state.importedEvents = data.importedEvents.filter(event =>
+              event && Number.isFinite(event.start) && Number.isFinite(event.end) && event.end > event.start
+            );
+          }
+          state.importedOverrides = new Set(
+            Array.isArray(data.importedOverrides)
+              ? data.importedOverrides.filter(key => typeof key === "string")
+              : []
+          );
 
           state.eenheden.clear();
           if (data.bezet && typeof data.bezet === "object") {
@@ -1130,6 +1367,9 @@
 
           maakAutomatischePlanning();
           renderAlle();
+          if (convertedQuadrants) {
+            toonInfo("Eisenhower quadrants were converted to priorities: Urgent + Important = Very High; Important + Not Urgent = High; Urgent + Not Important = Medium; Not Urgent + Not Important = Low.");
+          }
         } catch (err) {
           toonFout("Could not read the configuration file: " + err.message);
         }
@@ -1142,6 +1382,7 @@
       slaGeschiedenisOp();
       state.aangepast = false;
       state.blokminuten = 90;
+      state.lunchBreakMinutes = DEFAULT_LUNCH_BREAK_MINUTES;
       state.werkuren = 6;
       state.activiteiten = {
         "Sleep": 4,
@@ -1188,16 +1429,21 @@
       }
     });
 
-    const jsonInput = document.getElementById("json-file-input");
-    if (jsonInput) {
-      jsonInput.addEventListener("change", (event) => {
-        const bestand = event.target.files && event.target.files[0];
-        if (bestand) {
+    document.getElementById("planner-file-input").addEventListener("change", (event) => {
+      const input = event.currentTarget;
+      const bestand = input.files && input.files[0];
+      if (bestand) {
+        const extension = bestand.name.split(".").pop().toLowerCase();
+        if (extension === "json") {
           laadJSON(bestand);
+        } else if (extension === "csv") {
+          importTimetableCSV(bestand);
+        } else {
+          toonFout("Choose a GridLock JSON config or a timetable CSV file.");
         }
-        event.target.value = "";
-      });
-    }
+      }
+      input.value = "";
+    });
 
     document.getElementById("btn-undo").addEventListener("click", ongedaanMaken);
     document.getElementById("btn-replan").addEventListener("click", () => {
@@ -1207,9 +1453,8 @@
       renderAlle();
     });
     document.getElementById("btn-clear-busy").addEventListener("click", resetPlanner);
-    function wijzigWerkuren(verschil) {
-      const nieuweUren = state.werkuren + verschil;
-      if (nieuweUren < 6 || nieuweUren > 8) return;
+    function stelWerkurenIn(nieuweUren) {
+      if (![6, 7, 8].includes(nieuweUren) || nieuweUren === state.werkuren) return;
 
       slaGeschiedenisOp();
       state.werkuren = nieuweUren;
@@ -1222,18 +1467,23 @@
       else maakAutomatischePlanning();
       renderAlle();
     }
-    document.getElementById("btn-hours-down").addEventListener("click", () => wijzigWerkuren(-1));
-    document.getElementById("btn-hours-up").addEventListener("click", () => wijzigWerkuren(1));
+    for (const hours of [6, 7, 8]) {
+      document.getElementById(`btn-hours-${hours}`).addEventListener("click", () => stelWerkurenIn(hours));
+    }
     document.getElementById("btn-prev-week").addEventListener("click", () => {
       const d = new Date(state.startDatum);
       d.setDate(d.getDate() - 7);
       state.startDatum = d;
+      if (state.aangepast) herstelHandmatigePlanning();
+      else maakAutomatischePlanning();
       renderAlle();
     });
     document.getElementById("btn-next-week").addEventListener("click", () => {
       const d = new Date(state.startDatum);
       d.setDate(d.getDate() + 7);
       state.startDatum = d;
+      if (state.aangepast) herstelHandmatigePlanning();
+      else maakAutomatischePlanning();
       renderAlle();
     });
 
@@ -1252,10 +1502,20 @@
     document.getElementById("label-90m").addEventListener("click", () => stelBloklengteIn(90));
     document.getElementById("label-60m").addEventListener("click", () => stelBloklengteIn(60));
 
-    document.getElementById("nieuwe-prio").addEventListener("input", () => {
-      const value = Number(document.getElementById("nieuwe-prio").value);
-      document.getElementById("nieuwe-prio-label").textContent = PRIORITEITEN[value];
-    });
+    function stelLunchduurIn(minuten) {
+      if (state.lunchBreakMinutes === minuten || ![30, 60, 90].includes(minuten)) return;
+      slaGeschiedenisOp();
+      state.lunchBreakMinutes = minuten;
+      if (state.aangepast) {
+        herstelHandmatigePlanning();
+      } else {
+        maakAutomatischePlanning();
+      }
+      renderAlle();
+    }
+    document.getElementById("label-lunch-30m").addEventListener("click", () => stelLunchduurIn(30));
+    document.getElementById("label-lunch-60m").addEventListener("click", () => stelLunchduurIn(60));
+    document.getElementById("label-lunch-90m").addEventListener("click", () => stelLunchduurIn(90));
 
     document.getElementById("btn-voeg-toe").addEventListener("click", () => {
       const input = document.getElementById("nieuwe-naam");
@@ -1279,6 +1539,11 @@
       state.aangepast = false;
       maakAutomatischePlanning();
       renderAlle();
+    });
+
+    document.getElementById("nieuwe-prio").addEventListener("input", () => {
+      const value = Number(document.getElementById("nieuwe-prio").value);
+      document.getElementById("nieuwe-prio-label").textContent = PRIORITEITEN[value];
     });
 
     document.getElementById("nieuwe-naam").addEventListener("keydown", (e) => {
